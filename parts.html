@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spare Parts - Joli Electricals</title>
+  <meta
+    name="description"
+    content="Browse spare parts at Joli Electricals in Jhalod, Gujarat. Search parts, check stock, and enquire on WhatsApp."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script type="module" src="js/parts.js"></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="Home">
+        <span class="brand-badge" aria-hidden="true">&#9889;</span>
+        <span data-config="shopName">Joli Electricals</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        &#9776;
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="parts.html" class="nav-link is-active">Spare Parts</a></li>
+          <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Spare Parts Catalogue</span>
+        <h1>Spare Parts - Joli Electricals</h1>
+        <p>
+          Browse spare parts for fans, LEDs, irons, water coolers, and appliances. Tap any
+          part for full details or click <strong>Enquire on WhatsApp</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Spare Parts Catalog -->
+    <section class="section">
+      <div class="container">
+        <div id="demoBanner" class="demo-banner" role="status" hidden>
+          Demo mode - sample parts shown. Connect Firebase to show real parts.
+        </div>
+
+        <div class="parts-controls" aria-label="Filter and sort spare parts">
+          <div class="form-group parts-search-group">
+            <label for="partSearchInput" class="sr-only">Search spare parts</label>
+            <input
+              type="search"
+              id="partSearchInput"
+              class="form-control"
+              placeholder="Search by part name, brand, or compatibility..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="categoryFilter" class="sr-only">Filter by category</label>
+            <select id="categoryFilter" class="form-control">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sortSelect" class="sr-only">Sort spare parts</label>
+            <select id="sortSelect" class="form-control">
+              <option value="newest">Newest First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="partsLoading" class="parts-grid" aria-live="polite" aria-label="Loading spare parts">
+          <div class="part-card part-skeleton-card" aria-hidden="true">
+            <div class="skeleton-box skeleton-img"></div>
+            <div class="skeleton-box skeleton-line short"></div>
+            <div class="skeleton-box skeleton-line"></div>
+            <div class="skeleton-box skeleton-line medium"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+          <div class="part-card part-skeleton-card" aria-hidden="true">
+            <div class="skeleton-box skeleton-img"></div>
+            <div class="skeleton-box skeleton-line short"></div>
+            <div class="skeleton-box skeleton-line"></div>
+            <div class="skeleton-box skeleton-line medium"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+          <div class="part-card part-skeleton-card" aria-hidden="true">
+            <div class="skeleton-box skeleton-img"></div>
+            <div class="skeleton-box skeleton-line short"></div>
+            <div class="skeleton-box skeleton-line"></div>
+            <div class="skeleton-box skeleton-line medium"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+          <div class="part-card part-skeleton-card" aria-hidden="true">
+            <div class="skeleton-box skeleton-img"></div>
+            <div class="skeleton-box skeleton-line short"></div>
+            <div class="skeleton-box skeleton-line"></div>
+            <div class="skeleton-box skeleton-line medium"></div>
+            <div class="skeleton-box skeleton-btn"></div>
+          </div>
+        </div>
+
+        <div id="partsGrid" class="parts-grid" hidden></div>
+
+        <div id="noPartsMessage" class="empty-state" hidden>
+          <h3>No parts found</h3>
+          <p>Try clearing your search or choosing another category.</p>
+          <button type="button" id="resetFiltersBtn" class="btn btn-secondary">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Part Detail Modal -->
+  <div id="partModal" class="part-modal" role="dialog" aria-modal="true" aria-labelledby="modalPartTitle" hidden>
+    <div class="part-modal-backdrop" id="partModalBackdrop"></div>
+    <div class="part-modal-dialog" role="document">
+      <button type="button" class="part-modal-close" id="partModalClose" aria-label="Close part details">&times;</button>
+      <div id="partModalBody" class="part-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand" data-config="shopName">Joli Electricals</p>
+          <p>
+            Electrical &amp; appliance repair and spare parts in Jhalod, Dahod, Gujarat 389170.
+            On-site work only in Jhalod and nearby areas.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="parts.html">Spare Parts</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop Info</h3>
+          <ul class="footer-links">
+            <li><span data-config="address">Near Urban Bank, Near Vegetable Market, Jhalod, Dahod, Gujarat 389170</span></li>
+            <li>
+              <a href="tel:+918000143299" data-config="phoneHref" data-config-attr="href">
+                Phone: <span data-config="phoneDisplay">8000143299</span>
+              </a>
+            </li>
+            <li>Hours: <span data-config="hours">Mon-Sat 9:00 AM - 8:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-config="shopName">Joli Electricals</span>. All rights reserved.</span>
+        <span>Jhalod, Gujarat, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    id="floatingWhatsApp"
+    href="https://wa.me/918000143299"
+    data-config="whatsappNumber"
+    data-config-attr="href"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat on WhatsApp"
+  >
+    <span class="whatsapp-dot" aria-hidden="true"></span>
+    <span>WhatsApp</span>
+  </a>
+</body>
+</html>

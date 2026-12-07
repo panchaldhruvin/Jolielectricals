@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Appointment — Joli Electricals | Jhalod</title>
+  <meta
+    name="description"
+    content="Book an electrical repair appointment at Joli Electricals in Jhalod, Gujarat for shop visit or on-site work in Jhalod and nearby areas."
+  />
+  <meta name="robots" content="index, follow" />
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/appointment.js" defer></script>
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="Home">
+        <span class="brand-badge" aria-hidden="true">&#9889;</span>
+        <span data-config="shopName">Joli Electricals</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+      >
+        &#9776;
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html#services" class="nav-link">Services</a></li>
+          <li><a href="parts.html" class="nav-link">Spare Parts</a></li>
+          <li><a href="index.html#how-it-works" class="nav-link">How It Works</a></li>
+          <li><a href="index.html#why-us" class="nav-link">Why Us</a></li>
+          <li><a href="index.html#faq" class="nav-link">FAQ</a></li>
+          <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <a href="appointment.html" class="btn btn-primary btn-sm">Book Appointment</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Banner -->
+    <section class="page-banner">
+      <div class="container">
+        <span class="section-tag">Appointment Booking</span>
+        <h1>Book an Electrical Repair</h1>
+        <p>
+          Fill in your repair details below. After validation, WhatsApp opens with your
+          message ready — just tap <strong>Send</strong> in WhatsApp to send it to
+          <strong data-config="shopName">Joli Electricals</strong>.
+        </p>
+      </div>
+    </section>
+
+    <!-- Appointment Form Section -->
+    <section class="section">
+      <div class="container appointment-layout">
+        <div class="form-card">
+          <div
+            id="formSummaryError"
+            class="form-summary-error"
+            role="alert"
+            hidden
+          ></div>
+
+          <form id="appointmentForm" novalidate>
+            <!-- Name -->
+            <div class="form-group">
+              <label for="customerName" class="form-label">
+                Full Name <span class="required-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="customerName"
+                name="customerName"
+                class="form-control"
+                placeholder="Enter your name"
+                autocomplete="name"
+                required
+              />
+              <span id="nameError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Mobile -->
+            <div class="form-group">
+              <label for="customerMobile" class="form-label">
+                Mobile Number <span class="required-star">*</span>
+              </label>
+              <input
+                type="tel"
+                id="customerMobile"
+                name="customerMobile"
+                class="form-control"
+                placeholder="10-digit mobile number"
+                inputmode="tel"
+                autocomplete="tel"
+                required
+              />
+              <span id="mobileError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Service Type -->
+            <div class="form-group">
+              <label for="serviceType" class="form-label">
+                Service Type <span class="required-star">*</span>
+              </label>
+              <select id="serviceType" name="serviceType" class="form-control" required>
+                <option value="">-- Select Service Type --</option>
+                <option value="Fan Repair">Fan Repair</option>
+                <option value="Light / LED Repair">Light / LED Repair</option>
+                <option value="Iron Repair">Iron Repair</option>
+                <option value="Water Cooler Repair">Water Cooler Repair</option>
+                <option value="Other Electrical Appliances">Other Electrical Appliances</option>
+                <option value="On-Site Electrical Work">On-Site Electrical Work</option>
+              </select>
+              <span id="serviceTypeError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Item / Brand -->
+            <div class="form-group">
+              <label for="itemBrand" class="form-label">
+                Item / Brand <span class="required-star">*</span>
+              </label>
+              <input
+                type="text"
+                id="itemBrand"
+                name="itemBrand"
+                class="form-control"
+                placeholder="e.g., Ceiling Fan, LED Light, Iron, Water Cooler"
+                required
+              />
+              <span id="itemBrandError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <!-- Location Type -->
+            <div class="form-group">
+              <span class="form-label">
+                Location Type <span class="required-star">*</span>
+              </span>
+              <div class="radio-group" role="radiogroup" aria-label="Location Type">
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="locationType"
+                    value="Shop Visit"
+                    checked
+                  />
+                  <span>Shop Visit</span>
+                </label>
+                <label class="radio-option">
+                  <input
+                    type="radio"
+                    name="locationType"
+                    value="On-Site Visit"
+                  />
+                  <span>On-Site Visit</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Conditional On-Site Address & Notice -->
+            <div id="onsiteFields" class="onsite-box" hidden>
+              <div class="form-group" style="margin-bottom: 0.4rem;">
+                <label for="customerAddress" class="form-label">
+                  On-Site Address <span class="required-star">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="customerAddress"
+                  name="customerAddress"
+                  class="form-control"
+                  placeholder="House/Shop no., street, or landmark in Jhalod / nearby area"
+                  autocomplete="street-address"
+                />
+                <span id="addressError" class="field-error" aria-live="polite"></span>
+              </div>
+              <div class="area-notice" role="note">
+                On-site service is available only in Jhalod and nearby areas.
+              </div>
+            </div>
+
+            <!-- Preferred Date & Time Slot -->
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="preferredDate" class="form-label">
+                  Preferred Date <span class="required-star">*</span>
+                </label>
+                <input
+                  type="date"
+                  id="preferredDate"
+                  name="preferredDate"
+                  class="form-control"
+                  required
+                />
+                <span id="dateError" class="field-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="timeSlot" class="form-label">
+                  Preferred Time Slot <span class="required-star">*</span>
+                </label>
+                <select id="timeSlot" name="timeSlot" class="form-control" required>
+                  <option value="">-- Select Time Slot --</option>
+                  <option value="9-11 AM">9-11 AM</option>
+                  <option value="11 AM-1 PM">11 AM-1 PM</option>
+                  <option value="2-4 PM">2-4 PM</option>
+                  <option value="4-6 PM">4-6 PM</option>
+                  <option value="6-8 PM">6-8 PM</option>
+                </select>
+                <span id="timeSlotError" class="field-error" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <!-- Problem Description -->
+            <div class="form-group">
+              <label for="problemDesc" class="form-label">
+                Problem Description <span class="required-star">*</span>
+              </label>
+              <textarea
+                id="problemDesc"
+                name="problemDesc"
+                class="form-control"
+                placeholder="Describe what needs repair or what problem is happening..."
+                required
+              ></textarea>
+              <span id="problemError" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">
+              Book Appointment on WhatsApp
+            </button>
+
+            <div
+              id="formStatusSuccess"
+              class="form-status-success"
+              role="status"
+              hidden
+            ></div>
+
+            <p style="margin: 0.85rem 0 0; font-size: 0.82rem; color: var(--text-muted);">
+              Privacy note: Your details are not saved on our server; clicking the button opens
+              WhatsApp with your message ready for you to tap Send.
+            </p>
+          </form>
+        </div>
+
+        <!-- Side Info Card -->
+        <aside class="side-info-card" aria-label="Shop Details and On-Site Notice">
+          <h2>Shop &amp; Booking Info</h2>
+          <ul class="side-list">
+            <li>
+              <strong>Phone / WhatsApp:</strong>
+              <a href="tel:+918000143299" data-config="phoneHref" data-config-attr="href">
+                <span data-config="phoneDisplay">8000143299</span>
+              </a>
+            </li>
+            <li>
+              <strong>Hours:</strong> <span data-config="hours">Mon-Sat 9:00 AM - 8:00 PM</span>
+            </li>
+            <li>
+              <strong>Shop Address:</strong> <span data-config="address">Near Urban Bank, Near Vegetable Market, Jhalod, Dahod, Gujarat 389170</span>
+            </li>
+            <li>
+              <strong>On-Site Area Notice:</strong> On-site work is only for
+              <strong>Jhalod and nearby areas</strong> (not far-away locations).
+            </li>
+          </ul>
+          <a href="index.html" class="btn btn-outline-blue btn-sm btn-block">
+            Back to Home
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand" data-config="shopName">Joli Electricals</p>
+          <p>
+            Electrical &amp; appliance repair and spare parts in Jhalod, Dahod, Gujarat 389170.
+            On-site work only in Jhalod and nearby areas.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html#services">Services</a></li>
+            <li><a href="parts.html">Spare Parts</a></li>
+            <li><a href="index.html#how-it-works">How It Works</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="appointment.html">Book Appointment</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Shop Info</h3>
+          <ul class="footer-links">
+            <li><span data-config="address">Near Urban Bank, Near Vegetable Market, Jhalod, Dahod, Gujarat 389170</span></li>
+            <li>
+              <a href="tel:+918000143299" data-config="phoneHref" data-config-attr="href">
+                Phone: <span data-config="phoneDisplay">8000143299</span>
+              </a>
+            </li>
+            <li>Hours: <span data-config="hours">Mon-Sat 9:00 AM - 8:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; <span data-config="shopName">Joli Electricals</span>. All rights reserved.</span>
+        <span>Jhalod, Gujarat, India</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Button -->
+  <a
+    href="https://wa.me/918000143299"
+    data-config="whatsappNumber"
+    data-config-attr="href"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Chat on WhatsApp"
+  >
+    <span class="whatsapp-dot" aria-hidden="true"></span>
+    <span>WhatsApp</span>
+  </a>
+</body>
+</html>
